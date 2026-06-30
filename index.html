@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fogged WebCam</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <video id="webcam" autoplay playsinline></video>
+    <canvas id="fogCanvas"></canvas>
+    
+    <div id="ui">
+        <button id="closeUi" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        
+        <div id="status-container">
+            <span class="status-dot"></span>
+            <span id="status">Iniciando...</span>
+        </div>
+        
+        <ul class="instructions">
+            <li>
+                <div class="text-group"><strong>Sopro</strong> <span>Faça um "O" com a boca</span></div>
+            </li>
+            <li>
+                <div class="text-group"><strong>Desenhar</strong> <span>Estique o indicador</span></div>
+            </li>
+            <li>
+                <div class="text-group"><strong>Pausar</strong> <span>Dobre o dedo</span></div>
+            </li>
+            <li>
+                <div class="text-group"><strong>Limpar</strong> <span>Abra a mão e aguarde</span></div>
+            </li>
+            <li>
+                <div class="text-group"><strong>Foto</strong> <span>Faça um "L" com as duas mãos</span></div>
+            </li>
+        </ul>
+
+        <div class="author-tag">
+            <div class="author-info">
+                <span class="author-name">Emily Augusto</span>
+                <span class="author-handle">@emilyaugustop</span>
+            </div>
+            <a href="https://github.com/emilyaugusto" target="_blank" class="github-btn" title="GitHub">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+        </div>
+    </div>
+
+    <div id="countdown" class="hidden">3</div>
+
+    <div id="popup" class="hidden">
+        <div class="popup-content">
+            <button id="closePopup" aria-label="Fechar">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h3>Arte capturada!</h3>
+            <img id="previewImage" src="" alt="Sua arte no vidro">
+            <div class="popup-actions">
+                <button id="btnSave">Salvar Imagem</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
