@@ -1,10 +1,10 @@
-# 🌫️ Fogged WebCam
+# Fogged WebCam
 
 Uma experiência interativa que transforma a sua webcam em um vidro embaçado. Criado com foco em fluidez, física de partículas sutil e um design de interface (UI/UX) minimalista em *Glassmorphism*.
 
 ✨ **[Acesse a aplicação ao vivo aqui](https://emilyaugusto.github.io/Fogged-WebCam/)**
 
----
+
 
 ## 🎮 Como interagir
 
@@ -16,7 +16,7 @@ O projeto utiliza inteligência artificial rodando direto no seu navegador para 
 *   🖐️ **Limpar Tudo:** Abra a mão completamente por meio segundo para limpar o vidro.
 *   📸 **Foto:** Faça um "L" com as DUAS mãos para iniciar o cronômetro de 3 segundos e salvar a sua arte.
 
----
+
 
 ## 🛠️ Tecnologias Utilizadas
 
@@ -27,7 +27,7 @@ O projeto utiliza inteligência artificial rodando direto no seu navegador para 
     *   `FaceMesh`: Para detectar a geometria dos lábios e medir a intensidade do sopro.
     *   `Hands`: Para rastreamento 3D das articulações da mão.
 
----
+
 
 ## 🚀 Como rodar localmente
 
